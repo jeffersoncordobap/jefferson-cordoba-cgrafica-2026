@@ -1,0 +1,267 @@
+<div class="pagina-usuarios">
+  <header class="topbar">
+    <div class="marca">
+      <i class="pi pi-heart-fill"></i>
+      <div>
+        <h1>Gestión de Usuarios Hospitalarios</h1>
+        <span>Panel de Administración</span>
+      </div>
+    </div>
+
+    <div class="sesion-info">
+      <span class="usuario-badge">
+        <i class="pi pi-user"></i>
+        Bienvenido, <strong>{{ usuarioSesion() }}</strong>
+      </span>
+
+      <button
+        pButton
+        type="button"
+        severity="secondary"
+        [outlined]="true"
+        (click)="cerrarSesion()">
+        <i class="pi pi-sign-out"></i>
+        <span>Cerrar Sesión</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="contenido-principal">
+    @if (mensajeExito()) {
+      <div class="alerta">
+        <p-message severity="success">{{ mensajeExito() }}</p-message>
+      </div>
+    }
+
+    @if (mensajeError()) {
+      <div class="alerta">
+        <p-message severity="error">{{ mensajeError() }}</p-message>
+      </div>
+    }
+
+    <div class="tarjeta-tabla">
+      <div class="barra-acciones">
+        <div>
+          <h2>Cuentas de Usuario Registradas</h2>
+          <p>Administre los datos, permisos y estado de acceso del personal del hospital</p>
+        </div>
+
+        <button
+          pButton
+          type="button"
+          (click)="abrirNuevo()">
+          <i class="pi pi-plus"></i>
+          <span>Nuevo Usuario</span>
+        </button>
+      </div>
+
+      <p-table
+        [value]="usuarios()"
+        [loading]="cargando()"
+        [tableStyle]="{ 'min-width': '65rem' }"
+        styleClass="p-datatable-sm">
+
+        <ng-template #header>
+          <tr>
+            <th>Identificación</th>
+            <th>Nombre Completo</th>
+            <th>Email</th>
+            <th>Cargo</th>
+            <th>Teléfono</th>
+            <th>Usuario</th>
+            <th>Estado</th>
+            <th style="width: 15rem;">Acciones</th>
+          </tr>
+        </ng-template>
+
+        <ng-template #body let-u>
+          <tr>
+            <td><strong>{{ u.identificacion }}</strong></td>
+            <td>{{ u.nombre }} {{ u.apellido }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.cargo }}</td>
+            <td>{{ u.telefono }}</td>
+            <td>{{ u.usuario }}</td>
+            <td>
+              <p-tag
+                [value]="u.estado"
+                [severity]="u.estado === 'Activado' ? 'success' : 'danger'">
+              </p-tag>
+            </td>
+            <td>
+              <div class="grupo-botones">
+                <button
+                  pButton
+                  type="button"
+                  severity="info"
+                  [outlined]="true"
+                  title="Editar usuario"
+                  (click)="abrirEditar(u)">
+                  <i class="pi pi-pencil"></i>
+                </button>
+
+                <button
+                  pButton
+                  type="button"
+                  [severity]="u.estado === 'Activado' ? 'warn' : 'success'"
+                  [outlined]="true"
+                  [title]="u.estado === 'Activado' ? 'Desactivar usuario' : 'Activar usuario'"
+                  (click)="alternarEstado(u)">
+                  <i [class]="u.estado === 'Activado' ? 'pi pi-ban' : 'pi pi-check-circle'"></i>
+                </button>
+
+                <button
+                  pButton
+                  type="button"
+                  severity="danger"
+                  [outlined]="true"
+                  title="Eliminar usuario"
+                  (click)="eliminarUsuario(u)">
+                  <i class="pi pi-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+  </main>
+</div>
+
+<p-dialog
+  [visible]="usuarioDialog()"
+  (visibleChange)="usuarioDialog.set($event)"
+  [modal]="true"
+  [style]="{ width: '38rem' }"
+  [header]="esEdicion() ? 'Editar Usuario' : 'Registrar Nuevo Usuario'">
+
+  @if (mensajeDialogo()) {
+    <div class="alerta">
+      <p-message severity="error">{{ mensajeDialogo() }}</p-message>
+    </div>
+  }
+
+  <div class="grid-modal">
+    <div class="campo">
+      <label for="modal-identificacion">Identificación</label>
+      <input
+        id="modal-identificacion"
+        type="text"
+        pInputText
+        [readonly]="esEdicion()"
+        [ngModel]="usuarioForm().identificacion"
+        (ngModelChange)="actualizarCampo('identificacion', $event)"
+      />
+    </div>
+
+    <div class="campo">
+      <label for="modal-cargo">Cargo</label>
+      <p-select
+        inputId="modal-cargo"
+        [options]="cargos"
+        [ngModel]="usuarioForm().cargo"
+        (ngModelChange)="actualizarCampo('cargo', $event)"
+        appendTo="body"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+
+    <div class="campo">
+      <label for="modal-nombre">Nombre</label>
+      <input
+        id="modal-nombre"
+        type="text"
+        pInputText
+        [ngModel]="usuarioForm().nombre"
+        (ngModelChange)="actualizarCampo('nombre', $event)"
+      />
+    </div>
+
+    <div class="campo">
+      <label for="modal-apellido">Apellido</label>
+      <input
+        id="modal-apellido"
+        type="text"
+        pInputText
+        [ngModel]="usuarioForm().apellido"
+        (ngModelChange)="actualizarCampo('apellido', $event)"
+      />
+    </div>
+
+    <div class="campo">
+      <label for="modal-email">Correo Electrónico</label>
+      <input
+        id="modal-email"
+        type="email"
+        pInputText
+        [ngModel]="usuarioForm().email"
+        (ngModelChange)="actualizarCampo('email', $event)"
+      />
+    </div>
+
+    <div class="campo">
+      <label for="modal-telefono">Teléfono</label>
+      <input
+        id="modal-telefono"
+        type="text"
+        pInputText
+        [ngModel]="usuarioForm().telefono"
+        (ngModelChange)="actualizarCampo('telefono', $event)"
+      />
+    </div>
+
+    <div class="campo">
+      <label for="modal-usuario">Nombre de Usuario</label>
+      <input
+        id="modal-usuario"
+        type="text"
+        pInputText
+        [ngModel]="usuarioForm().usuario"
+        (ngModelChange)="actualizarCampo('usuario', $event)"
+      />
+    </div>
+
+    <div class="campo">
+      <label for="modal-password">Contraseña</label>
+      <input
+        id="modal-password"
+        type="password"
+        pInputText
+        [ngModel]="usuarioForm().password"
+        (ngModelChange)="actualizarCampo('password', $event)"
+      />
+    </div>
+
+    <div class="campo campo-completo">
+      <label for="modal-estado">Estado de Acceso</label>
+      <p-select
+        inputId="modal-estado"
+        [options]="estados"
+        [ngModel]="usuarioForm().estado"
+        (ngModelChange)="actualizarCampo('estado', $event)"
+        appendTo="body"
+        styleClass="w-full"
+      ></p-select>
+    </div>
+  </div>
+
+  <ng-template #footer>
+    <button
+      pButton
+      type="button"
+      severity="secondary"
+      [outlined]="true"
+      (click)="cerrarDialogo()">
+      <i class="pi pi-times"></i>
+      <span>Cancelar</span>
+    </button>
+
+    <button
+      pButton
+      type="button"
+      (click)="guardarUsuario()">
+      <i class="pi pi-save"></i>
+      <span>{{ esEdicion() ? 'Actualizar' : 'Guardar' }}</span>
+    </button>
+  </ng-template>
+</p-dialog>

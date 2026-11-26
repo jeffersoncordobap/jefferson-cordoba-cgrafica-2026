@@ -1,0 +1,69 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="icon-badge">
+        <i class="pi pi-heart-fill"></i>
+      </div>
+      <h2>Sistema Hospitalario</h2>
+      <p>Inicie sesión con su número de identificación</p>
+    </div>
+
+    @if (errorMensaje()) {
+      <div class="mensaje-alerta">
+        <p-message severity="error">{{ errorMensaje() }}</p-message>
+      </div>
+    }
+
+    <form (ngSubmit)="iniciarSesion()" class="login-form">
+      <div class="campo">
+        <label for="identificacion">Número de Identificación</label>
+        <input
+          id="identificacion"
+          name="identificacion"
+          type="text"
+          pInputText
+          placeholder="Ej: 100000001"
+          [ngModel]="identificacion()"
+          (ngModelChange)="identificacion.set($event)"
+          autocomplete="username"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="password">Contraseña</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          pInputText
+          placeholder="Ingrese su contraseña"
+          [ngModel]="password()"
+          (ngModelChange)="password.set($event)"
+          autocomplete="current-password"
+        />
+      </div>
+
+      <div class="acciones">
+        <button
+          pButton
+          type="submit"
+          class="w-full"
+          [disabled]="cargando()">
+          <i class="pi pi-sign-in"></i>
+          <span>{{ cargando() ? 'Verificando...' : 'Ingresar' }}</span>
+        </button>
+
+        <button
+          pButton
+          type="button"
+          severity="secondary"
+          [outlined]="true"
+          class="w-full"
+          (click)="irARegistro()">
+          <i class="pi pi-user-plus"></i>
+          <span>Registrarse como nuevo usuario</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

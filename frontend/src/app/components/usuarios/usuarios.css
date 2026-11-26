@@ -1,0 +1,141 @@
+.pagina-usuarios {
+  min-height: 100vh;
+  background-color: #f1f5f9;
+}
+
+.topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.marca i {
+  font-size: 1.75rem;
+  color: #16a34a;
+  background: #dcfce7;
+  padding: 0.6rem;
+  border-radius: 10px;
+}
+
+.marca h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #0f172a;
+}
+
+.marca span {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.sesion-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.usuario-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 0.45rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.contenido-principal {
+  max-width: 1280px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+}
+
+.alerta {
+  margin-bottom: 1.25rem;
+}
+
+.tarjeta-tabla {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.barra-acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.barra-acciones h2 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.25rem;
+  color: #0f172a;
+}
+
+.barra-acciones p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+.grupo-botones {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.grid-modal {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campo-completo {
+  grid-column: span 2;
+}
+
+.campo label {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.campo input,
+:host ::ng-deep .w-full {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .grid-modal {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-completo {
+    grid-column: span 1;
+  }
+}
